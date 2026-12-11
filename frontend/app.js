@@ -1,7 +1,4 @@
-const BACKEND_URL = window.location.hostname === 'localhost' ||
-                    window.location.hostname === '127.0.0.1'
-                    ? ''                                     // local server
-                    : 'https://YOUR-RENDER-SERVICE.onrender.com'; // replace after deploy
+const BACKEND_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' ? '' : 'https://banglish-compiler.onrender.com';
 
 const code = document.getElementById('code');
 const input = document.getElementById('input');
