@@ -1,0 +1,9 @@
+kaj fib(n) {
+  jodi (n <= 1) { ferot n; }
+  ferot fib(n - 1) + fib(n - 2);
+}
+dhoro i = 0;
+jotokkhon (i < 10) {
+  likho(fib(i));
+  i = i + 1;
+}

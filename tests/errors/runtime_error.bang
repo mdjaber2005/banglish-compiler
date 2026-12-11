@@ -1,0 +1,3 @@
+dhoro a = 10;
+dhoro b = 0;
+likho(a / b);

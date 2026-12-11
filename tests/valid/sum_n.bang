@@ -1,0 +1,8 @@
+dhoro n = 5;
+dhoro i = 1;
+dhoro total = 0;
+jotokkhon (i <= n) {
+  total = total + i;
+  i = i + 1;
+}
+likho(total);

@@ -1,0 +1,4 @@
+dhoro a = 15;
+dhoro b = 27;
+dhoro sum = a + b;
+likho(sum);

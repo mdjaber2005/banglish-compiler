@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Banglish Compiler</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">বাং</span>
+      <span>Banglish Compiler</span>
+    </div>
+    <div class="tag">C++ engine · web UI</div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel editor-panel">
+      <div class="panel-head">
+        <h2>Source</h2>
+        <div class="actions">
+          <button class="btn ghost" id="btn-sample">Load sample</button>
+          <button class="btn ghost" id="btn-clear">Clear</button>
+        </div>
+      </div>
+      <div class="editor-wrap">
+        <div class="gutter" id="gutter">1</div>
+        <textarea id="code" spellcheck="false"></textarea>
+      </div>
+    </section>
+
+    <section class="panel io-panel">
+      <div class="panel-head"><h2>Input (for poro)</h2></div>
+      <textarea id="input" class="inputbox" placeholder="Type input lines here..."></textarea>
+      <div class="run-row">
+        <button class="btn run" id="btn-run"><span class="run-dot"></span> Run</button>
+        <button class="btn ghost" id="btn-tokens">View tokens</button>
+      </div>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="panel-head">
+        <h2>Output</h2>
+        <span class="badge" id="status">idle</span>
+      </div>
+      <pre id="output" class="output"></pre>
+    </section>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="modal-body">
+      <div class="modal-head">
+        <h3 id="modal-title">Tokens</h3>
+        <button class="btn ghost small" id="modal-close">Close</button>
+      </div>
+      <pre id="modal-content"></pre>
+    </div>
+  </div>
+
+  <script src="bg.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

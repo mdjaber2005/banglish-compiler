@@ -1,0 +1,6 @@
+kaj fact(n) {
+  jodi (n <= 1) { ferot 1; }
+  ferot n * fact(n - 1);
+}
+dhoro x = 5;
+likho(fact(x));
