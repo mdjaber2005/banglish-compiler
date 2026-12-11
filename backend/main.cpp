@@ -157,7 +157,12 @@ int main() {
 
         std::string respBody, ctype = "text/plain", status = "200 OK";
 
-        if (method == "GET" && (path == "/" || path == "/index.html")) {
+        // HANDLE CORS PREFLIGHT (OPTIONS request)
+        if (method == "OPTIONS") {
+            status = "204 No Content";
+            respBody = "";
+        } 
+        else if (method == "GET" && (path == "/" || path == "/index.html")) {
             respBody = readFile("frontend/index.html");
             ctype = "text/html";
         } else if (method == "GET" && path == "/style.css") {
@@ -178,12 +183,14 @@ int main() {
             respBody = "Not found";
         }
 
-        std::string out = "HTTP/1.1 " + status + "\r\nContent-Type: " + ctype +
-                          "\r\nAccess-Control-Allow-Origin: *\r\n"
+        // --- ADDED FULL CORS HEADERS HERE ---
+        std::string out = "HTTP/1.1 " + status + "\r\n"
+                          "Content-Type: " + ctype + "\r\n"
+                          "Access-Control-Allow-Origin: *\r\n"
                           "Access-Control-Allow-Methods: POST, GET, OPTIONS\r\n"
-                          "Access-Control-Allow-Headers: Content-Type\r\n"
-                          "Content-Length: " + std::to_string(respBody.size()) +
-                          "\r\n\r\n" + respBody;
+                          "Access-Control-Allow-Headers: Content-Type, Authorization\r\n"
+                          "Content-Length: " + std::to_string(respBody.size()) + "\r\n\r\n" + respBody;
+        
         send(cli, out.c_str(), (int)out.size(), 0);
         CLOSE_SOCK(cli);
     }
